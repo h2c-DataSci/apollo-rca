@@ -12,3 +12,10 @@ useDefault = true
 description = "False positive in vendored minified Transformers.js 3.7.6 (sha384-pinned). generic-api-key only."
 targetRules = ["generic-api-key"]
 paths = ['''^vendor/transformers-3\.7\.6\.min\.js$''']
+
+# False positive: a dummy apiKey in a unit-test fixture (tests that API-key-like
+# fields are stripped). Limited to this one test file and rule.
+[[allowlists]]
+description = "Dummy apiKey fixture in rca.test.mjs. generic-api-key only."
+targetRules = ["generic-api-key"]
+paths = ['''^rca\.test\.mjs$''']
